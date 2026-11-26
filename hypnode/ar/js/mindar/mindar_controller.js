@@ -9,7 +9,7 @@ class MindARController {
         this.debug = debug;
         this.isMobile = /Android|iPhone|iPod|iPad/i.test(navigator.userAgent);
 
-        this.imageTargetSrc = 'assets/marker/targets.mind';
+        this.imageTargetSrc = 'assets/marker/hypnode-tracker.mind?v=3';
 
         this.mindar = null;
         this.anchors = [];
@@ -51,10 +51,11 @@ class MindARController {
         this.mindar = new MindARThree({
             container: this.container,
             imageTargetSrc: this.imageTargetSrc,
-            filterMinCF: 0.001,
-            filterBeta: 1000,
-            warmupTolerance: 5,
-            missTolerance: 5,
+            // Más suavizado = menos temblor (antes 0.001 / 1000 / 5 / 5)
+            filterMinCF: 0.0001,
+            filterBeta: 40,
+            warmupTolerance: 3,
+            missTolerance: 12,
             uiLoading: 'no',
             uiScanning: 'no',
             uiError: 'yes',
@@ -77,12 +78,12 @@ class MindARController {
                 // y +Z apunta hacia la cámara, así que rotamos +90° en X para que
                 // el contenido quede en pie sobre el marcador. 1 unidad MindAR =
                 // ancho del marcador (= 1.65 en el editor), por eso 1/1.65 ≈ 0.6.
-                content.scale.setScalar(0.6);
+                content.scale.setScalar(0.42);
                 // Vista de FRENTE: sin la rotación de +90°, la pantalla y el botón
                 // frontal del dispositivo miran directo a la cámara (antes se veía
                 // la parte de arriba). Se centra sobre la tarjeta y se adelanta un poco.
                 content.rotation.set(0, 0, 0);
-                content.position.set(0, -0.47, 0.3);
+                content.position.set(0, -0.33, 0.2);
                 // El disco de brillo del suelo quedaría de canto: se oculta.
                 const suelo = content.getObjectByName('Brillo_Suelo');
                 if (suelo) suelo.visible = false;
